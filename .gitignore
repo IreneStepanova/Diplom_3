@@ -1,0 +1,7 @@
+.pytest_cache/
+__pycache__/
+allure-results/
+allure-report/
+target/
+.idea/
+.DS_Store
