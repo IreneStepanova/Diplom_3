@@ -39,4 +39,6 @@ class TestOrderFeed:
         order_number = app.constructor.create_burger_order()
 
         app.order_feed.open()
-        app.order_feed.wait_for_order_in_progress(order_number)
+        assert app.order_feed.wait_for_order_in_progress(order_number), (
+            f"Заказ {order_number} не появился в разделе 'В работе'"
+        )

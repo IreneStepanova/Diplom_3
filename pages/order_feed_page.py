@@ -36,8 +36,9 @@ class OrderFeedPage(BasePage):
 
     @allure.step("Дождаться заказа {number} в разделе 'В работе'")
     def wait_for_order_in_progress(self, number):
-        self.wait_visible(OrderFeedLocators.order_in_progress(number))
+        return self.is_visible(OrderFeedLocators.order_in_progress(number))
 
     @staticmethod
+    @allure.step("Преобразовать значение счётчика {value} в число")
     def _parse_counter(value):
         return int("".join(value.split()))
